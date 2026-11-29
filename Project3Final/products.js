@@ -6,12 +6,12 @@ const PRODUCTS = [
     images:["images/charm_2.jpg","images/charm_1.jpg","images/box_2.jpg","images/box_1.jpg"],
     alts:["Planet bracelet charm on a green and white braided cord","Close-up of the 3D-printed planet charm with its rings","The space-print packaging box","The packaging box with its lid open"],
     blurb:"A ringed planet for your wrist.",
-    description:"Describe the charm here: what it depicts, how it was designed, and how it feels to wear.",
-    specs:["Material: 3D-printed (add resin/PLA/metal-plated)","Size: add dimensions","Fits: add bracelet size","Care: add care instructions"] },
+    description:"A tiny ringed planet, drawn in clean, simple lines and 3D-printed. Add it to a bracelet and carry a little piece of the solar system with you. It arrives in a box printed with a universe you choose, so it is ready to give as a gift or keep for yourself.",
+    specs:["Material: Silver filament (3D-printed)","Size: Roughly 1 in","Fits: Adjustable","Box: Printed with your own universe","Bonus: Free 11×17 in poster download","Care: Stay away from heat"] },
   { id:"ufo", name:"UFO Necklace Charm", category:"Necklace charm", price:null, images:[],
     blurb:"A tiny flying saucer on a chain.",
-    description:"Describe the charm here.",
-    specs:["Material: add","Size: add","Fits: add chain size","Care: add"] }
+    description:"A tiny flying saucer for a chain, 3D-printed for people who like to think we are not alone out there. Wear it close, or give it to a fellow space fan. It arrives in a box printed with a universe you choose.",
+    specs:["Material: Silver filament (3D-printed)","Size: Roughly 1 in","Fits: Adjustable","Box: Printed with your own universe","Bonus: Free 11×17 in poster download","Care: Stay away from heat"] }
 ];
 
 const fmt = p => p == null ? "Price coming soon" : "$" + p.toFixed(2);
@@ -32,5 +32,6 @@ function toast(msg){
 document.addEventListener("DOMContentLoaded", () => {
   updateBadge();
   const btn = document.querySelector(".menu-btn"), links = document.querySelector(".nav-links");
-  if(btn) btn.addEventListener("click", () => btn.setAttribute("aria-expanded", links.classList.toggle("open")));
+  if(btn){ btn.addEventListener("click", () => btn.setAttribute("aria-expanded", links.classList.toggle("open")));
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); btn.setAttribute("aria-expanded","false"); })); }
 });
