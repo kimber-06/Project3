@@ -1,33 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universe Generator</title>
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsule Cosmos | Wear a little universe</title>
+<link rel="stylesheet" href="https://use.typekit.net/tgj4ceg.css"><link rel="icon" href="graphics/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="graphics/favicon-192.png"><link rel="apple-touch-icon" href="graphics/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="products.js" defer></script>
+</head><body>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="index.html">CAPSULE COSMOS</a>
+ <button class="menu-btn" aria-expanded="false" aria-label="Menu">Menu</button>
+ <nav class="nav-links" aria-label="Main"><a href="index.html#products">Charms</a><a href="index.html#how">Packaging</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero"><canvas id="hero-sky" aria-hidden="true"></canvas><div class="wrap">
+ <h1><img class="wordmark" src="graphics/Capsule_Cosmos_WordMark.png" alt="Capsule Cosmos" width="570" height="177"></h1>
+ <p>3D-printed bracelet and necklace charms, packed in a box printed with a galaxy you design.</p>
+ <a class="btn" href="#products">Shop charms</a><a class="btn ghost" href="#how">See the packaging</a>
+</div></section>
 
-    <link rel="stylesheet" href="style.css">
+<section id="products"><div class="wrap"><h2>Shop charms</h2><p class="lead">Bracelet and necklace charms inspired by planets, moons, and comets.</p>
+ <div class="grid" id="product-grid"></div></div></section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-</head>
+<section id="how"><div class="wrap"><h2>Your box, your universe</h2><p class="lead">Every charm arrives in a box printed with a galaxy no one else has. You can also download it as a poster.</p>
+ <ol class="steps">
+  <li><h3>Shuffle</h3><p>Generate a new universe on any charm page.</p></li>
+  <li><h3>Choose</h3><p>Keep shuffling until you find one you love.</p></li>
+  <li><h3>We print your box</h3><p>The design you add to your cart goes on your box.</p></li>
+  <li><h3>Keep the poster</h3><p>Download it free as an 11×17 in PNG or PDF.</p></li>
+ </ol></div></section>
 
-<body>
+<section id="about"><div class="wrap"><h2>About us</h2><p class="lead">Capsule Cosmos began as an idea in a small class. I'm Kimberly Bautista, a multimedia artist, and I created it because I wanted gifts to feel more personal and I wanted to bring my art and design together in one product.</p>
+ <p class="lead">Capsule Cosmos makes 3D-printed space charms for people who love looking up. From ringed planets to flying saucers, each charm is made to wear on a bracelet or necklace, so you can carry a little piece of the universe with you.</p>
+ <p class="lead">Every charm arrives in a box with a galaxy of its own. Before you check out, you shuffle through universes until you find one you love, and that design goes on your packaging. It makes a small gift feel a little more special, whether it's for a fellow space fan or for you.</p></div></section>
 
-    <div class="controls">
-        <button onclick="generateNewUniverse()">
-            Generate New Universe
-        </button>
-
-        <button onclick="saveArtwork()">
-            Download PNG
-        </button>
-        
-        <button onclick="saveArtwork()">
-            Download PDF
-        </button>
-    </div>
-
-    <script src="sketch.js"></script>
-
-</body>
-</html>
+<section id="contact" class="contact"><div class="wrap"><h2>Contact us</h2>
+ <form onsubmit="event.preventDefault();toast('Thanks! Connect this form to your email service.')">
+  <label for="e">Email</label><input id="e" type="email" required>
+  <label for="m">Message</label><textarea id="m" rows="4" required></textarea>
+  <button class="btn" type="submit">Send message</button></form></div></section>
+</main>
+<footer><div class="wrap"><div><strong style="color:var(--cream)">CAPSULE COSMOS</strong><br>Tiny worlds, packed just for you.</div><div><a href="index.html#contact">Contact</a> &nbsp; Shipping &amp; returns &nbsp; FAQ</div></div></footer>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("product-grid").innerHTML = PRODUCTS.map(p=>
+  '<a class="card" href="product.html?id='+p.id+'">'+(p.images[0]?'<img src="'+p.images[0]+'" alt="'+p.name+'" width="400" height="400">':'<div class="ph"><span>Photo coming soon</span></div>')+
+  '<div class="body"><h3>'+p.name+'</h3><div class="cat">'+p.category+'</div><div class="price">'+fmt(p.price)+'</div></div></a>').join("");
+ // starfield
+ const c=document.getElementById("hero-sky"),x=c.getContext("2d");
+ const draw=()=>{c.width=c.offsetWidth;c.height=c.offsetHeight;for(let i=0;i<160;i++){x.fillStyle="rgba(255,255,255,"+(Math.random()*.7+.2)+")";x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*1.5+.3,0,7);x.fill();}};
+ draw();
+});
+</script></body></html>

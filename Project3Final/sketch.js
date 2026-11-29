@@ -1,11 +1,18 @@
 const PREVIEW_SIZE = 600;
 
-const EXPORT_WIDTH = 3300;
-const EXPORT_HEIGHT = 5100;
+// Reduced resolution for smaller PDFs
+const EXPORT_WIDTH = 2200;
+const EXPORT_HEIGHT = 3400;
 
-const MARGIN = 150;
+const MARGIN = 100;
 
 let universe;
+
+let universeID;
+let selectedDesign = null;
+let selectedDesignData = null;
+
+let unverseCanvas;
 
 const palette = [
   "#91B98D",
@@ -26,9 +33,14 @@ const palette = [
 
 function setup() {
 
-  createCanvas(
-    PREVIEW_SIZE,
-    PREVIEW_SIZE
+  universeCanvas =
+    createCanvas(
+      PREVIEW_SIZE,
+      PREVIEW_SIZE
+    );
+
+  universeCanvas.parent(
+    "canvas-holder"
   );
 
   noLoop();
@@ -423,82 +435,196 @@ function drawBorder(
   );
 }
 
+function addToCart(){
+
+  if(!selectedDesignData){
+
+    alert(
+      "Please select a universe first."
+    );
+
+    return;
+  }
+
+  const quantityInput =
+    document.getElementById(
+      "quantity"
+    );
+
+  const cartItem = {
+
+    product:
+      "Galaxy Explorer Telescope",
+
+    quantity:
+      quantityInput ?
+      Number(
+        quantityInput.value
+      ) :
+      1,
+
+    universeID:
+      universeID,
+
+    artwork:
+      selectedDesignData
+
+  };
+
+  localStorage.setItem(
+    "telescopeOrder",
+    JSON.stringify(cartItem)
+  );
+
+  alert(
+    "Universe #" +
+    universeID +
+    " added to your order!"
+  );
+}
 // ------------------
 // BUTTONS
 // ------------------
 
 function generateNewUniverse(){
 
+  universeID = floor(
+    random(100000,999999)
+  );
+
   createUniverse();
 
   clear();
 
   generateArtwork(window);
+
+  const idElement =
+    document.getElementById(
+      "universe-id"
+    );
+
+  if(idElement){
+
+    idElement.textContent =
+      "Universe #" +
+      universeID;
+
+  }
+
 }
 
-function saveArtwork(){
+function selectDesign(){
 
-  let pg =
-    createGraphics(
-      EXPORT_WIDTH,
-      EXPORT_HEIGHT
+  selectedDesign = get();
+
+  selectedDesignData =
+    universeCanvas.elt.toDataURL(
+      "image/png"
     );
+
+  const idField =
+    document.getElementById(
+      "selected-universe-id"
+    );
+
+  const imageField =
+    document.getElementById(
+      "selected-universe-image"
+    );
+
+  if(idField){
+    idField.value =
+      universeID;
+  }
+
+  if(imageField){
+    imageField.value =
+      selectedDesignData;
+  }
+
+  const preview =
+    document.getElementById(
+      "package-preview"
+    );
+
+  if(preview){
+
+    preview.src =
+      selectedDesignData;
+
+  }
+
+  alert(
+    "Universe #" +
+    universeID +
+    " selected for packaging."
+  );
+
+    document.getElementById(
+    "design-status"
+  ).textContent =
+    "Selected: Universe #" +
+    universeID;
+}
+
+function saveArtwork() {
+
+  const pg = createGraphics(
+    EXPORT_WIDTH,
+    EXPORT_HEIGHT
+  );
 
   generateArtwork(pg);
 
   save(
-    pg,
-    "telescopr-tabloid.png"
-  );
+  pg,
+  "Universe-" +
+  universeID +
+  ".png"
+);
 }
 
-async function savePDF(){
+async function savePDF() {
 
-  let pg =
-    createGraphics(
-      EXPORT_WIDTH,
-      EXPORT_HEIGHT
-    );
+  const pg = createGraphics(
+    EXPORT_WIDTH,
+    EXPORT_HEIGHT
+  );
 
   generateArtwork(pg);
 
-  let img =
+  // allow rendering to finish
+  await new Promise(resolve =>
+    setTimeout(resolve, 100)
+  );
+
+  const img =
     pg.canvas.toDataURL(
-      "image/png"
+      "image/jpeg",
+      0.85
     );
 
-  const { jsPDF } =
-    window.jspdf;
+  const { jsPDF } = window.jspdf;
 
-  let pdf =
-    new jsPDF({
+  const pdf = new jsPDF({
+    orientation: "portrait",
+    unit: "in",
+    format: [11, 17]
+  });
 
-      orientation:"portrait",
-
-      unit:"in",
-
-      format:[
-        11,
-        17
-      ]
-
-    });
-
+  // 0.5-inch margin
   pdf.addImage(
-
     img,
-
-    "PNG",
-
+    "JPEG",
     0.5,
     0.5,
-
     10,
     16
-
   );
 
   pdf.save(
-    "telescope-poster-tabloid.pdf"
-  );
+  "Universe-" +
+  universeID +
+  ".pdf"
+);
 }

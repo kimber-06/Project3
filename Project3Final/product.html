@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charm | Capsule Cosmos</title>
+<link rel="stylesheet" href="https://use.typekit.net/tgj4ceg.css"><link rel="icon" href="graphics/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="graphics/favicon-192.png"><link rel="apple-touch-icon" href="graphics/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="products.js"></script>
+</head><body class="product">
+<header class="nav"><div class="wrap">
+ <a class="logo" href="index.html">CAPSULE COSMOS</a>
+ <button class="menu-btn" aria-expanded="false" aria-label="Menu">Menu</button>
+ <nav class="nav-links" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#products">Charms</a><a href="index.html#how">Packaging</a><a href="index.html#contact">Contact</a></nav>
+ <a class="cart" href="#" aria-label="Cart">Cart<span class="cart-count" hidden>0</span></a>
+</div></header>
+<main class="wrap">
+ <p class="crumbs"><a href="index.html#products">Charms</a> / <span id="crumb"></span></p>
+ <div class="buy">
+  <div class="gallery"><div class="main" id="main-img"></div><div class="thumbs" id="thumbs"></div></div>
+  <div>
+   <h1 id="p-name"></h1><div class="cat" id="p-cat" style="color:var(--muted)"></div>
+   <div class="price" id="p-price"></div>
+   <p id="p-blurb" style="color:var(--muted)"></p>
+   <p class="note" id="box-status" style="margin-top:16px"></p>
+   <div class="qty"><button type="button" aria-label="Decrease" onclick="step(-1)">−</button><input id="quantity" type="number" min="1" value="1" aria-label="Quantity"><button type="button" aria-label="Increase" onclick="step(1)">+</button></div>
+   <button class="btn" id="add" onclick="addToCart()">Add to cart</button>
+   <div class="about" style="margin-top:28px"><h2>About this charm</h2><p id="p-desc"></p>
+    <h3>Details</h3><ul class="specs" id="p-specs"></ul></div>
+  </div>
+ </div>
+
+ <section><h2>How your box works</h2><ol class="steps">
+  <li><h3>Shuffle</h3><p>Make a new universe.</p></li><li><h3>Choose</h3><p>Stop on your favorite.</p></li>
+  <li><h3>Add to cart</h3><p>That design goes on your box.</p></li><li><h3>Download</h3><p>Keep the poster for your wall.</p></li></ol></section>
+
+ <section class="designer" id="design" style="padding:40px"><div class="cols">
+  <div id="canvas-holder"></div>
+  <div>
+   <h2>Design your box</h2>
+   <p class="lead">This galaxy is printed on your box. Shuffle until you love it.</p>
+   <h3 id="universe-id">Universe #000000</h3>
+   <div class="box-mock">Every shuffle makes a brand-new universe. The one shown here goes on your box.</div>
+   <div class="actions">
+    <button class="btn ghost" onclick="generateNewUniverse();setStatus()">Shuffle universe</button>
+    <button class="btn" onclick="chooseDesign()">Use this design for my box</button>
+    
+   </div>
+   <p class="status" id="design-status" role="status"></p>
+   <h3 style="margin-top:28px;font-size:1.05rem">Free bonus: poster (11×17 in)</h3>
+   <div class="actions">
+    <button class="btn ghost" onclick="saveArtwork()">Download PNG</button>
+    <button class="btn ghost" onclick="savePDF()">Download PDF</button>
+   </div>
+  </div></div></section>
+
+ <section><h2>You may also like</h2><div class="grid" id="more"></div></section>
+</main>
+<div class="sticky-buy"><strong id="s-price"></strong><button class="btn" onclick="addToCart()">Add to cart</button></div>
+<footer><div class="wrap"><div><strong style="color:var(--cream)">CAPSULE COSMOS</strong><br>Tiny worlds, packed just for you.</div><div><a href="index.html#contact">Contact</a> &nbsp; Shipping &amp; returns &nbsp; FAQ</div></div></footer>
+<script src="sketch.js"></script>
+<script>
+const p = PRODUCTS.find(x=>x.id===new URLSearchParams(location.search).get("id")) || PRODUCTS[0];
+const ph = '<div class="ph"><span>Photo coming soon</span></div>';
+document.title = p.name+" | Capsule Cosmos";
+crumb.textContent=p.name; document.getElementById("p-name").textContent=p.name; document.getElementById("p-cat").textContent=p.category;
+document.getElementById("p-price").textContent=fmt(p.price); document.getElementById("s-price").textContent=fmt(p.price);
+document.getElementById("p-blurb").textContent=p.blurb; document.getElementById("p-desc").textContent=p.description;
+document.getElementById("p-specs").innerHTML=p.specs.map(s=>"<li>"+s+"</li>").join("");
+if(p.price==null) document.querySelectorAll("#add,.sticky-buy .btn").forEach(b=>{b.disabled=true;b.textContent="Coming soon"});
+const show=i=>{document.getElementById("main-img").innerHTML=p.images[i]?'<img src="'+p.images[i]+'" alt="'+((p.alts&&p.alts[i])||p.name+' photo '+(i+1))+'" width="750" height="1000">':ph;
+ document.querySelectorAll("#thumbs button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i))};
+document.getElementById("thumbs").innerHTML=p.images.map((s,i)=>'<button aria-label="Photo '+(i+1)+'" onclick="show('+i+')"><img src="'+s+'" alt="" width="80" height="80"></button>').join("");
+show(0);
+document.getElementById("more").innerHTML=PRODUCTS.filter(x=>x!==p).map(x=>'<a class="card" href="product.html?id='+x.id+'">'+ph+'<div class="body"><h3>'+x.name+'</h3><div class="price">'+fmt(x.price)+'</div></div></a>').join("");
+function step(d){const q=document.getElementById("quantity");q.value=Math.max(1,(parseInt(q.value)||1)+d)}
+let chosenUniverse=null;
+function setStatus(){
+ const ds=document.getElementById("design-status"),bs=document.getElementById("box-status");
+ if(chosenUniverse===null){ds.textContent="No design selected yet.";bs.textContent="Pick your box design below. If you skip it, we'll use the one on screen.";}
+ else if(chosenUniverse===universeID){ds.textContent="\u2713 Universe #"+chosenUniverse+" is selected for your box.";bs.textContent="Box design: Universe #"+chosenUniverse;}
+ else{ds.textContent="Showing Universe #"+universeID+". Your box is still set to #"+chosenUniverse+".";bs.textContent="Box design: Universe #"+chosenUniverse;}
+}
+function chooseDesign(){
+ chosenUniverse=universeID;setStatus();
+ toast("Universe #"+chosenUniverse+" selected for your box");
+}
+setStatus();
+function addToCart(){
+ const qty=Math.max(1,parseInt(document.getElementById("quantity").value)||1);
+ const c=getCart();if(chosenUniverse===null)chosenUniverse=universeID;setStatus();c.push({id:p.id,qty,universeID:chosenUniverse});saveCart(c);
+ toast("Added to cart with Universe #"+chosenUniverse+" on your box");
+}
+</script></body></html>
