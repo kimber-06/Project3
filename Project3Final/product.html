@@ -70,8 +70,18 @@ const show=i=>{document.getElementById("main-img").innerHTML=p.images[i]?'<img s
  document.querySelectorAll("#thumbs button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i))};
 document.getElementById("thumbs").innerHTML=p.images.map((s,i)=>'<button aria-label="Photo '+(i+1)+'" onclick="show('+i+')"><img src="'+s+'" alt="" width="80" height="80"></button>').join("");
 show(0);
-document.getElementById("more").innerHTML=PRODUCTS.filter(x=>x!==p).map(x=>'<a class="card" href="product.html?id='+x.id+'">'+ph+'<div class="body"><h3>'+x.name+'</h3><div class="price">'+fmt(x.price)+'</div></div></a>').join("");
-function step(d){const q=document.getElementById("quantity");q.value=Math.max(1,(parseInt(q.value)||1)+d)}
+document.getElementById("more").innerHTML =
+  PRODUCTS.filter(x => x !== p).map(x =>
+    '<a class="card" href="product.html?id=' + x.id + '">' +
+      (x.images[0]
+        ? '<img src="' + x.images[0] + '" alt="' + x.name + '">'
+        : ph) +
+      '<div class="body">' +
+        '<h3>' + x.name + '</h3>' +
+        '<div class="price">' + fmt(x.price) + '</div>' +
+      '</div>' +
+    '</a>'
+  ).join("");function step(d){const q=document.getElementById("quantity");q.value=Math.max(1,(parseInt(q.value)||1)+d)}
 let chosenUniverse=null;
 function setStatus(){
  const ds=document.getElementById("design-status"),bs=document.getElementById("box-status");

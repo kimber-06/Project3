@@ -8,7 +8,8 @@ const PRODUCTS = [
     blurb:"A ringed planet for your wrist.",
     description:"A tiny ringed planet, drawn in clean, simple lines and 3D-printed. Add it to a bracelet and carry a little piece of the solar system with you. It arrives in a box printed with a universe you choose, so it is ready to give as a gift or keep for yourself.",
     specs:["Material: Silver filament (3D-printed)","Size: Roughly 1 in","Fits: Adjustable","Box: Printed with your own universe","Bonus: Free 11×17 in poster download","Care: Stay away from heat"] },
-  { id:"ufo", name:"UFO Necklace Charm", category:"Necklace charm", price:null, images:[],
+  { id:"ufo", name:"UFO Necklace Charm", category:"Necklace charm", price:null, 
+    images:["images/ufo.jpg","images/box_1.jpg", "images/box_2.jpg"],
     blurb:"A tiny flying saucer on a chain.",
     description:"A tiny flying saucer for a chain, 3D-printed for people who like to think we are not alone out there. Wear it close, or give it to a fellow space fan. It arrives in a box printed with a universe you choose.",
     specs:["Material: Silver filament (3D-printed)","Size: Roughly 1 in","Fits: Adjustable","Box: Printed with your own universe","Bonus: Free 11×17 in poster download","Care: Stay away from heat"] }
